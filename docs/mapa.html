@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_031d12557c9f8db80a92e4fc1a6f2212 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_031d12557c9f8db80a92e4fc1a6f2212" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_031d12557c9f8db80a92e4fc1a6f2212 = L.map(
+                "map_031d12557c9f8db80a92e4fc1a6f2212",
+                {
+                    center: [23.5, -104.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_84f700fbbe99e7a864cefdd5895475e8 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_84f700fbbe99e7a864cefdd5895475e8.addTo(map_031d12557c9f8db80a92e4fc1a6f2212);
+        
+    
+            var tile_layer_456680768ce40116604aef036a1bb41a = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri, Maxar, Earthstar Geographics",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_456680768ce40116604aef036a1bb41a.addTo(map_031d12557c9f8db80a92e4fc1a6f2212);
+        
+    
+            var tile_layer_5c5f888d89b7e28ae3d1b0d4b1563b3c = L.tileLayer(
+                "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenTopoMap (CC-BY-SA), \u00a9 colaboradores de OpenStreetMap",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5c5f888d89b7e28ae3d1b0d4b1563b3c.addTo(map_031d12557c9f8db80a92e4fc1a6f2212);
+        
+    
+            var feature_group_6f160262c99e56e5b74ece2e3fa192eb = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_7cdfab720b328cf41ef96479a062fe0b = L.circleMarker(
+                [20.42, -86.92],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b98300", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.024766109991496, "stroke": true, "weight": 1}
+            ).addTo(feature_group_6f160262c99e56e5b74ece2e3fa192eb);
+        
+    
+        var popup_1d6a087b2484d981ff4bd3923672d2c1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_74fd2d74396066fb29fe065f249d17f1 = $(`<div id="html_74fd2d74396066fb29fe065f249d17f1" style="width: 100.0%; height: 100.0%;"><b>Isla Cozumel</b><br>Quintana Roo · 478.0 km²<br><i>Parque Nacional Arrecifes de Cozumel y Área de protección de flora y fauna Isla de Cozumel</i><br><b>Especies:</b> Mapache pigmeo; Coatí enano de Cozumel; Tortuga carey<br>La mayor isla del Caribe mexicano, con varios vertebrados endémicos.</div>`)[0];
+                popup_1d6a087b2484d981ff4bd3923672d2c1.setContent(html_74fd2d74396066fb29fe065f249d17f1);
+            
+        
+
+        circle_marker_7cdfab720b328cf41ef96479a062fe0b.bindPopup(popup_1d6a087b2484d981ff4bd3923672d2c1)
+        ;
+
+        
+    
+    
+            circle_marker_7cdfab720b328cf41ef96479a062fe0b.bindTooltip(
+                `<div>
+                     Isla Cozumel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aec0e887669fa133896132eeea5834e4 = L.circleMarker(
+                [21.52, -87.38],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b98300", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.478505426185218, "stroke": true, "weight": 1}
+            ).addTo(feature_group_6f160262c99e56e5b74ece2e3fa192eb);
+        
+    
+        var popup_405d4869e90bae053f0d7fdbf7e259ae = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ec80201f227ec6c3c85f3257ccc6014e = $(`<div id="html_ec80201f227ec6c3c85f3257ccc6014e" style="width: 100.0%; height: 100.0%;"><b>Isla Holbox</b><br>Quintana Roo · 40.0 km²<br><i>Área de protección de flora y fauna Yum Balam</i><br><b>Especies:</b> Tiburón ballena; Flamenco; Manglar<br>Punto de encuentro del tiburón ballena en verano.</div>`)[0];
+                popup_405d4869e90bae053f0d7fdbf7e259ae.setContent(html_ec80201f227ec6c3c85f3257ccc6014e);
+            
+        
+
+        circle_marker_aec0e887669fa133896132eeea5834e4.bindPopup(popup_405d4869e90bae053f0d7fdbf7e259ae)
+        ;
+
+        
+    
+    
+            circle_marker_aec0e887669fa133896132eeea5834e4.bindTooltip(
+                `<div>
+                     Isla Holbox
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24f93a47528e68b856e4aa9b5cff27d3 = L.circleMarker(
+                [21.5, -86.8],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b98300", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.834116298845671, "stroke": true, "weight": 1}
+            ).addTo(feature_group_6f160262c99e56e5b74ece2e3fa192eb);
+        
+    
+        var popup_324abd5e34ab66ddd73e7b2f5ea44905 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_edb2331f8df0552241b329a9061ac8f2 = $(`<div id="html_edb2331f8df0552241b329a9061ac8f2" style="width: 100.0%; height: 100.0%;"><b>Isla Contoy</b><br>Quintana Roo · 2.3 km²<br><i>Parque Nacional Isla Contoy</i><br><b>Especies:</b> Pelícano café; Fragata magnífica; Tortugas marinas<br>Santuario de aves marinas frente a la costa norte de Quintana Roo.</div>`)[0];
+                popup_324abd5e34ab66ddd73e7b2f5ea44905.setContent(html_edb2331f8df0552241b329a9061ac8f2);
+            
+        
+
+        circle_marker_24f93a47528e68b856e4aa9b5cff27d3.bindPopup(popup_324abd5e34ab66ddd73e7b2f5ea44905)
+        ;
+
+        
+    
+    
+            circle_marker_24f93a47528e68b856e4aa9b5cff27d3.bindTooltip(
+                `<div>
+                     Isla Contoy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a39e4918248bc2a9d2aaa30106fa2ab8 = L.circleMarker(
+                [21.23, -86.73],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b98300", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.1, "stroke": true, "weight": 1}
+            ).addTo(feature_group_6f160262c99e56e5b74ece2e3fa192eb);
+        
+    
+        var popup_66879794ebc71f0fad0fbb15ae29b47d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cb2242af615b0a909752a051309f2dec = $(`<div id="html_cb2242af615b0a909752a051309f2dec" style="width: 100.0%; height: 100.0%;"><b>Isla Mujeres</b><br>Quintana Roo · 4.0 km²<br><i>Parque Nacional Costa Occidental de Isla Mujeres, Punta Cancún y Punta Nizuc</i><br><b>Especies:</b> Tortuga blanca; Arrecife<br>Isla pequeña y muy urbanizada, con arrecife protegido en su costa.</div>`)[0];
+                popup_66879794ebc71f0fad0fbb15ae29b47d.setContent(html_cb2242af615b0a909752a051309f2dec);
+            
+        
+
+        circle_marker_a39e4918248bc2a9d2aaa30106fa2ab8.bindPopup(popup_66879794ebc71f0fad0fbb15ae29b47d)
+        ;
+
+        
+    
+    
+            circle_marker_a39e4918248bc2a9d2aaa30106fa2ab8.bindTooltip(
+                `<div>
+                     Isla Mujeres
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aec6a1994cad2023763767632fd933a8 = L.circleMarker(
+                [18.58, -87.33],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#b98300", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(feature_group_6f160262c99e56e5b74ece2e3fa192eb);
+        
+    
+        var popup_0ceee44b570174a2ea2cf87fb3a97f50 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6668405edb55df9959d780aa5d7e8950 = $(`<div id="html_6668405edb55df9959d780aa5d7e8950" style="width: 100.0%; height: 100.0%;"><b>Banco Chinchorro</b><br>Quintana Roo · sin dato<br><i>Reserva de la Biosfera Banco Chinchorro</i><br><b>Especies:</b> Cocodrilo americano; Tortugas marinas; Coral<br>El mayor atolón coralino de México.</div>`)[0];
+                popup_0ceee44b570174a2ea2cf87fb3a97f50.setContent(html_6668405edb55df9959d780aa5d7e8950);
+            
+        
+
+        circle_marker_aec6a1994cad2023763767632fd933a8.bindPopup(popup_0ceee44b570174a2ea2cf87fb3a97f50)
+        ;
+
+        
+    
+    
+            circle_marker_aec6a1994cad2023763767632fd933a8.bindTooltip(
+                `<div>
+                     Banco Chinchorro
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_6f160262c99e56e5b74ece2e3fa192eb.addTo(map_031d12557c9f8db80a92e4fc1a6f2212);
+        
+    
+            var feature_group_7d355251be6ad49036a3482ffec52c6e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_02682b8a66e246f81c60c3127ea2eb35 = L.circleMarker(
+                [29.0, -112.4],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c8553d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d355251be6ad49036a3482ffec52c6e);
+        
+    
+        var popup_2bdbc14a8a422f62480b7bc4d541f1b4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e251c7e3c4dfe2e17369d8d279582517 = $(`<div id="html_e251c7e3c4dfe2e17369d8d279582517" style="width: 100.0%; height: 100.0%;"><b>Isla Tiburón</b><br>Sonora · 1,208.0 km²<br><i>Área de protección de flora y fauna Islas del Golfo de California</i><br><b>Especies:</b> Venado bura; Borrego cimarrón (introducido)<br>La mayor isla de México. Territorio de la comunidad Comcaac (seri).</div>`)[0];
+                popup_2bdbc14a8a422f62480b7bc4d541f1b4.setContent(html_e251c7e3c4dfe2e17369d8d279582517);
+            
+        
+
+        circle_marker_02682b8a66e246f81c60c3127ea2eb35.bindPopup(popup_2bdbc14a8a422f62480b7bc4d541f1b4)
+        ;
+
+        
+    
+    
+            circle_marker_02682b8a66e246f81c60c3127ea2eb35.bindTooltip(
+                `<div>
+                     Isla Tiburón
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d2e1e1e062035f9b22e7f1f40874d05 = L.circleMarker(
+                [29.17, -113.42],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c8553d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d355251be6ad49036a3482ffec52c6e);
+        
+    
+        var popup_fcb8ff0d68842ead45cb30c95d422866 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_70574e0be8a740c004b07e1651f54943 = $(`<div id="html_70574e0be8a740c004b07e1651f54943" style="width: 100.0%; height: 100.0%;"><b>Isla Ángel de la Guarda</b><br>Baja California · 936.0 km²<br><i>Área de protección de flora y fauna Islas del Golfo de California</i><br><b>Especies:</b> Cascabel de Ángel de la Guarda; Ballena de aleta<br>Segunda isla más grande del país, con reptiles endémicos.</div>`)[0];
+                popup_fcb8ff0d68842ead45cb30c95d422866.setContent(html_70574e0be8a740c004b07e1651f54943);
+            
+        
+
+        circle_marker_6d2e1e1e062035f9b22e7f1f40874d05.bindPopup(popup_fcb8ff0d68842ead45cb30c95d422866)
+        ;
+
+        
+    
+    
+            circle_marker_6d2e1e1e062035f9b22e7f1f40874d05.bindTooltip(
+                `<div>
+                     Isla Ángel de la Guarda
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e4d886511c88715e359afd274a2c8b96 = L.circleMarker(
+                [28.7, -112.57],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c8553d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.478505426185218, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d355251be6ad49036a3482ffec52c6e);
+        
+    
+        var popup_83e506dfdac7d84b4640aed0e3a501de = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9434cfaac4768c45ed66eece49c85148 = $(`<div id="html_9434cfaac4768c45ed66eece49c85148" style="width: 100.0%; height: 100.0%;"><b>Isla San Esteban</b><br>Sonora · 40.0 km²<br><i>Área de protección de flora y fauna Islas del Golfo de California</i><br><b>Especies:</b> Iguana Sauromalus varius<br>Hogar de una de las iguanas más grandes de la región.</div>`)[0];
+                popup_83e506dfdac7d84b4640aed0e3a501de.setContent(html_9434cfaac4768c45ed66eece49c85148);
+            
+        
+
+        circle_marker_e4d886511c88715e359afd274a2c8b96.bindPopup(popup_83e506dfdac7d84b4640aed0e3a501de)
+        ;
+
+        
+    
+    
+            circle_marker_e4d886511c88715e359afd274a2c8b96.bindTooltip(
+                `<div>
+                     Isla San Esteban
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a134d94be2ab18acee53f93bfb7bc52d = L.circleMarker(
+                [28.82, -112.98],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c8553d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.426028168082816, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d355251be6ad49036a3482ffec52c6e);
+        
+    
+        var popup_e834d8ea6f7fcb319c8a9f9a03472b95 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_baee929c092dbc73f13d2732942b40a7 = $(`<div id="html_baee929c092dbc73f13d2732942b40a7" style="width: 100.0%; height: 100.0%;"><b>Isla Rasa</b><br>Baja California · 0.6 km²<br><i>Reserva de la Biosfera Isla Rasa</i><br><b>Especies:</b> Charrán elegante; Gaviota ploma<br>Anida aquí gran parte de la población mundial del charrán elegante.</div>`)[0];
+                popup_e834d8ea6f7fcb319c8a9f9a03472b95.setContent(html_baee929c092dbc73f13d2732942b40a7);
+            
+        
+
+        circle_marker_a134d94be2ab18acee53f93bfb7bc52d.bindPopup(popup_e834d8ea6f7fcb319c8a9f9a03472b95)
+        ;
+
+        
+    
+    
+            circle_marker_a134d94be2ab18acee53f93bfb7bc52d.bindTooltip(
+                `<div>
+                     Isla Rasa
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c62f4d78699b840c94e04858d0a1b0a6 = L.circleMarker(
+                [28.38, -112.3],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c8553d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.903742219883524, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d355251be6ad49036a3482ffec52c6e);
+        
+    
+        var popup_b6f154758d566ae5799507c7955f33e1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dfbeb41cd700199f6e36cecb0672c050 = $(`<div id="html_dfbeb41cd700199f6e36cecb0672c050" style="width: 100.0%; height: 100.0%;"><b>Isla San Pedro Mártir</b><br>Sonora · 2.7 km²<br><i>Reserva de la Biosfera Isla San Pedro Mártir</i><br><b>Especies:</b> Bobo de patas azules; Lobo marino de California; Cardón<br>Islote con grandes colonias de aves y lobos marinos.</div>`)[0];
+                popup_b6f154758d566ae5799507c7955f33e1.setContent(html_dfbeb41cd700199f6e36cecb0672c050);
+            
+        
+
+        circle_marker_c62f4d78699b840c94e04858d0a1b0a6.bindPopup(popup_b6f154758d566ae5799507c7955f33e1)
+        ;
+
+        
+    
+    
+            circle_marker_c62f4d78699b840c94e04858d0a1b0a6.bindTooltip(
+                `<div>
+                     Isla San Pedro Mártir
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1857f2d434f1735ac727a5ab0c6143ec = L.circleMarker(
+                [24.47, -110.38],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c8553d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.919349550499538, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d355251be6ad49036a3482ffec52c6e);
+        
+    
+        var popup_568cef121db73eafdeb054e51518c266 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2515ba795e736eb42e4c00dcca12bcf9 = $(`<div id="html_2515ba795e736eb42e4c00dcca12bcf9" style="width: 100.0%; height: 100.0%;"><b>Isla Espíritu Santo</b><br>Baja California Sur · 80.0 km²<br><i>Parque Nacional Zona Marina del Archipiélago de Espíritu Santo; Patrimonio Mundial</i><br><b>Especies:</b> Ardilla antílope de Espíritu Santo; Lobo marino de California<br>Roedor endémico y lobera muy visitada por buzos.</div>`)[0];
+                popup_568cef121db73eafdeb054e51518c266.setContent(html_2515ba795e736eb42e4c00dcca12bcf9);
+            
+        
+
+        circle_marker_1857f2d434f1735ac727a5ab0c6143ec.bindPopup(popup_568cef121db73eafdeb054e51518c266)
+        ;
+
+        
+    
+    
+            circle_marker_1857f2d434f1735ac727a5ab0c6143ec.bindTooltip(
+                `<div>
+                     Isla Espíritu Santo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8d2002de5e22745a255061fd13fd17b7 = L.circleMarker(
+                [24.28, -109.97],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c8553d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.507687761409578, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d355251be6ad49036a3482ffec52c6e);
+        
+    
+        var popup_161eb75866b1dd1fffe1b718443dfb4c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_54f52d3855f8a510af73c35ee94ee7e7 = $(`<div id="html_54f52d3855f8a510af73c35ee94ee7e7" style="width: 100.0%; height: 100.0%;"><b>Isla Cerralvo</b><br>Baja California Sur · 140.0 km²<br><i>Área de protección de flora y fauna Islas del Golfo de California</i><br><b>Especies:</b> Liebre de Cerralvo<br>Cuenta con una liebre endémica.</div>`)[0];
+                popup_161eb75866b1dd1fffe1b718443dfb4c.setContent(html_54f52d3855f8a510af73c35ee94ee7e7);
+            
+        
+
+        circle_marker_8d2002de5e22745a255061fd13fd17b7.bindPopup(popup_161eb75866b1dd1fffe1b718443dfb4c)
+        ;
+
+        
+    
+    
+            circle_marker_8d2002de5e22745a255061fd13fd17b7.bindTooltip(
+                `<div>
+                     Isla Cerralvo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa4a444d50322920ee16c74acd5ad342 = L.circleMarker(
+                [25.65, -110.8],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c8553d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.478505426185218, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d355251be6ad49036a3482ffec52c6e);
+        
+    
+        var popup_19f490c2c52d83d92ca81822da7174ba = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1e2b305241db1f9e66a7baef78f93c05 = $(`<div id="html_1e2b305241db1f9e66a7baef78f93c05" style="width: 100.0%; height: 100.0%;"><b>Isla Santa Catalina</b><br>Baja California Sur · 40.0 km²<br><i>Área de protección de flora y fauna Islas del Golfo de California</i><br><b>Especies:</b> Cascabel sin cascabel; Biznaga de Santa Catalina<br>Famosa por su serpiente de cascabel que carece de cascabel.</div>`)[0];
+                popup_19f490c2c52d83d92ca81822da7174ba.setContent(html_1e2b305241db1f9e66a7baef78f93c05);
+            
+        
+
+        circle_marker_fa4a444d50322920ee16c74acd5ad342.bindPopup(popup_19f490c2c52d83d92ca81822da7174ba)
+        ;
+
+        
+    
+    
+            circle_marker_fa4a444d50322920ee16c74acd5ad342.bindTooltip(
+                `<div>
+                     Isla Santa Catalina
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f530444e67e595470c1e5f869844bd16 = L.circleMarker(
+                [24.9, -110.6],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c8553d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.52113688214754, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d355251be6ad49036a3482ffec52c6e);
+        
+    
+        var popup_f4c57df99e860dbddfc64fa6abc017a6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b7dc147463cc24a7904f1cc74ffee648 = $(`<div id="html_b7dc147463cc24a7904f1cc74ffee648" style="width: 100.0%; height: 100.0%;"><b>Isla San José</b><br>Baja California Sur · 187.0 km²<br><i>Área de protección de flora y fauna Islas del Golfo de California</i><br><b>Especies:</b> Manglar; Tortugas marinas<br>Isla grande con manglar y aves migratorias.</div>`)[0];
+                popup_f4c57df99e860dbddfc64fa6abc017a6.setContent(html_b7dc147463cc24a7904f1cc74ffee648);
+            
+        
+
+        circle_marker_f530444e67e595470c1e5f869844bd16.bindPopup(popup_f4c57df99e860dbddfc64fa6abc017a6)
+        ;
+
+        
+    
+    
+            circle_marker_f530444e67e595470c1e5f869844bd16.bindTooltip(
+                `<div>
+                     Isla San José
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b0fcf1a87436417ce14dc7b100578b7b = L.circleMarker(
+                [25.9, -111.2],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c8553d", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.57704340870577, "stroke": true, "weight": 1}
+            ).addTo(feature_group_7d355251be6ad49036a3482ffec52c6e);
+        
+    
+        var popup_ac2c25fe0b750a57e74b96bdb6db18be = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d37d8808e3d2315985bb994dc241e736 = $(`<div id="html_d37d8808e3d2315985bb994dc241e736" style="width: 100.0%; height: 100.0%;"><b>Isla Carmen</b><br>Baja California Sur · 143.0 km²<br><i>Parque Nacional Bahía de Loreto</i><br><b>Especies:</b> Borrego cimarrón (reintroducido)<br>Parte del parque marino de Loreto.</div>`)[0];
+                popup_ac2c25fe0b750a57e74b96bdb6db18be.setContent(html_d37d8808e3d2315985bb994dc241e736);
+            
+        
+
+        circle_marker_b0fcf1a87436417ce14dc7b100578b7b.bindPopup(popup_ac2c25fe0b750a57e74b96bdb6db18be)
+        ;
+
+        
+    
+    
+            circle_marker_b0fcf1a87436417ce14dc7b100578b7b.bindTooltip(
+                `<div>
+                     Isla Carmen
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_7d355251be6ad49036a3482ffec52c6e.addTo(map_031d12557c9f8db80a92e4fc1a6f2212);
+        
+    
+            var feature_group_14e292c877723a804d19c9b1c903a2b2 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_b7823825bafda141e6d05384bb6fe25f = L.circleMarker(
+                [22.4, -89.7],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5f8a2e", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14e292c877723a804d19c9b1c903a2b2);
+        
+    
+        var popup_0b4dd31de4d3c26779333d43dcbdb36b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_443d5298aa6d8a1e5c2598ef62e2411b = $(`<div id="html_443d5298aa6d8a1e5c2598ef62e2411b" style="width: 100.0%; height: 100.0%;"><b>Arrecife Alacranes</b><br>Yucatán · sin dato<br><i>Parque Nacional Arrecife Alacranes</i><br><b>Especies:</b> Aves marinas; Tortuga carey; Coral<br>Arrecife con islotes y colonias de aves, a más de 100 km de la costa.</div>`)[0];
+                popup_0b4dd31de4d3c26779333d43dcbdb36b.setContent(html_443d5298aa6d8a1e5c2598ef62e2411b);
+            
+        
+
+        circle_marker_b7823825bafda141e6d05384bb6fe25f.bindPopup(popup_0b4dd31de4d3c26779333d43dcbdb36b)
+        ;
+
+        
+    
+    
+            circle_marker_b7823825bafda141e6d05384bb6fe25f.bindTooltip(
+                `<div>
+                     Arrecife Alacranes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_223b27077dd10804cd2ab947d23e8c5e = L.circleMarker(
+                [18.78, -91.65],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5f8a2e", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.80312428226914, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14e292c877723a804d19c9b1c903a2b2);
+        
+    
+        var popup_77b8c034770d292fff8a3c54a357edd6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1fe61c1ff79716ca219d0a0386f5f3b4 = $(`<div id="html_1fe61c1ff79716ca219d0a0386f5f3b4" style="width: 100.0%; height: 100.0%;"><b>Isla del Carmen</b><br>Campeche · 153.0 km²<br><i>Área de protección de flora y fauna Laguna de Términos</i><br><b>Especies:</b> Delfín nariz de botella; Manglar; Tortugas marinas<br>Separa la Laguna de Términos del mar abierto.</div>`)[0];
+                popup_77b8c034770d292fff8a3c54a357edd6.setContent(html_1fe61c1ff79716ca219d0a0386f5f3b4);
+            
+        
+
+        circle_marker_223b27077dd10804cd2ab947d23e8c5e.bindPopup(popup_77b8c034770d292fff8a3c54a357edd6)
+        ;
+
+        
+    
+    
+            circle_marker_223b27077dd10804cd2ab947d23e8c5e.bindTooltip(
+                `<div>
+                     Isla del Carmen
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e736895b8c6a229ef08f0b070e98d7e7 = L.circleMarker(
+                [19.17, -96.09],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5f8a2e", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 1}
+            ).addTo(feature_group_14e292c877723a804d19c9b1c903a2b2);
+        
+    
+        var popup_90b71eecddd65ed46862191a78d1e70a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_281d0037d21c899d163d7722e9138428 = $(`<div id="html_281d0037d21c899d163d7722e9138428" style="width: 100.0%; height: 100.0%;"><b>Isla de Sacrificios</b><br>Veracruz · sin dato<br><i>Parque Nacional Sistema Arrecifal Veracruzano</i><br><b>Especies:</b> Coral; Peces arrecifales<br>Parte de un sistema arrecifal junto a un puerto muy activo.</div>`)[0];
+                popup_90b71eecddd65ed46862191a78d1e70a.setContent(html_281d0037d21c899d163d7722e9138428);
+            
+        
+
+        circle_marker_e736895b8c6a229ef08f0b070e98d7e7.bindPopup(popup_90b71eecddd65ed46862191a78d1e70a)
+        ;
+
+        
+    
+    
+            circle_marker_e736895b8c6a229ef08f0b070e98d7e7.bindTooltip(
+                `<div>
+                     Isla de Sacrificios
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_14e292c877723a804d19c9b1c903a2b2.addTo(map_031d12557c9f8db80a92e4fc1a6f2212);
+        
+    
+            var feature_group_310b379dc14278ad1d203407c0127139 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_4ed712101d748c97dfd8c6647c0f8304 = L.circleMarker(
+                [29.02, -118.28],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f6f8b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.59127464349732, "stroke": true, "weight": 1}
+            ).addTo(feature_group_310b379dc14278ad1d203407c0127139);
+        
+    
+        var popup_51c14cf925519d834478cb3f95030a23 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dcd2f70b8dd5c00f0bafb2f9ead4513a = $(`<div id="html_dcd2f70b8dd5c00f0bafb2f9ead4513a" style="width: 100.0%; height: 100.0%;"><b>Isla Guadalupe</b><br>Baja California · 244.0 km²<br><i>Reserva de la Biosfera Isla Guadalupe</i><br><b>Especies:</b> Elefante marino del norte; Lobo fino de Guadalupe; Palma de Guadalupe<br>Isla oceánica con muchas plantas endémicas. Tiburón blanco en las aguas cercanas.</div>`)[0];
+                popup_51c14cf925519d834478cb3f95030a23.setContent(html_dcd2f70b8dd5c00f0bafb2f9ead4513a);
+            
+        
+
+        circle_marker_4ed712101d748c97dfd8c6647c0f8304.bindPopup(popup_51c14cf925519d834478cb3f95030a23)
+        ;
+
+        
+    
+    
+            circle_marker_4ed712101d748c97dfd8c6647c0f8304.bindTooltip(
+                `<div>
+                     Isla Guadalupe
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6492953a194dcba7fcc11d9f91050f3 = L.circleMarker(
+                [28.2, -115.19],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f6f8b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.260116958397697, "stroke": true, "weight": 1}
+            ).addTo(feature_group_310b379dc14278ad1d203407c0127139);
+        
+    
+        var popup_a780a265953755999161c09ae6f5c987 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f17a165c701568fe966c9e3d4142c8d2 = $(`<div id="html_f17a165c701568fe966c9e3d4142c8d2" style="width: 100.0%; height: 100.0%;"><b>Isla Cedros</b><br>Baja California · 348.0 km²<br><i>Reserva de la Biosfera Islas del Pacífico de la Península de Baja California</i><br><b>Especies:</b> Venado bura de Cedros; Pino de Cedros<br>La mayor isla del Pacífico bajacaliforniano, con subespecies endémicas.</div>`)[0];
+                popup_a780a265953755999161c09ae6f5c987.setContent(html_f17a165c701568fe966c9e3d4142c8d2);
+            
+        
+
+        circle_marker_d6492953a194dcba7fcc11d9f91050f3.bindPopup(popup_a780a265953755999161c09ae6f5c987)
+        ;
+
+        
+    
+    
+            circle_marker_d6492953a194dcba7fcc11d9f91050f3.bindTooltip(
+                `<div>
+                     Isla Cedros
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bda498cc5ac79d2ad1bc0e2bcd8b6772 = L.circleMarker(
+                [24.63, -112.15],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f6f8b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.037422198835241, "stroke": true, "weight": 1}
+            ).addTo(feature_group_310b379dc14278ad1d203407c0127139);
+        
+    
+        var popup_acf04dccffb3064c9e93fcc652d13982 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_75d1492430c3a0e0de9cb27d3fbccc14 = $(`<div id="html_75d1492430c3a0e0de9cb27d3fbccc14" style="width: 100.0%; height: 100.0%;"><b>Isla Magdalena</b><br>Baja California Sur · 270.0 km²<br><i>Complejo lagunar Bahía Magdalena</i><br><b>Especies:</b> Ballena gris; Tortuga caguama; Manglar<br>Barrera de la bahía donde la ballena gris se reproduce cada invierno.</div>`)[0];
+                popup_acf04dccffb3064c9e93fcc652d13982.setContent(html_75d1492430c3a0e0de9cb27d3fbccc14);
+            
+        
+
+        circle_marker_bda498cc5ac79d2ad1bc0e2bcd8b6772.bindPopup(popup_acf04dccffb3064c9e93fcc652d13982)
+        ;
+
+        
+    
+    
+            circle_marker_bda498cc5ac79d2ad1bc0e2bcd8b6772.bindTooltip(
+                `<div>
+                     Isla Magdalena
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d0b53bd2b89fbf3f9e8b1677fc99ab7f = L.circleMarker(
+                [18.78, -110.97],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f6f8b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.319018911191833, "stroke": true, "weight": 1}
+            ).addTo(feature_group_310b379dc14278ad1d203407c0127139);
+        
+    
+        var popup_8869dd58275b197143867e3768e66f57 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_157c5a81752522ac92a9c67a05e3ca0c = $(`<div id="html_157c5a81752522ac92a9c67a05e3ca0c" style="width: 100.0%; height: 100.0%;"><b>Isla Socorro</b><br>Colima · 132.0 km²<br><i>Reserva de la Biosfera y Patrimonio Mundial Archipiélago de Revillagigedo</i><br><b>Especies:</b> Centzontle de Socorro; Mantarraya gigante; Tiburones<br>La mayor del archipiélago de Revillagigedo, con aves y plantas endémicas.</div>`)[0];
+                popup_8869dd58275b197143867e3768e66f57.setContent(html_157c5a81752522ac92a9c67a05e3ca0c);
+            
+        
+
+        circle_marker_d0b53bd2b89fbf3f9e8b1677fc99ab7f.bindPopup(popup_8869dd58275b197143867e3768e66f57)
+        ;
+
+        
+    
+    
+            circle_marker_d0b53bd2b89fbf3f9e8b1677fc99ab7f.bindTooltip(
+                `<div>
+                     Isla Socorro
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e33e76e27d9161b166adb6aa1a9f8680 = L.circleMarker(
+                [18.35, -114.73],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f6f8b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.459674775249769, "stroke": true, "weight": 1}
+            ).addTo(feature_group_310b379dc14278ad1d203407c0127139);
+        
+    
+        var popup_c008f6e87a5e2af1eb3b8892e986a54a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ab126bf6e304d4df1fc72d6a40712f3a = $(`<div id="html_ab126bf6e304d4df1fc72d6a40712f3a" style="width: 100.0%; height: 100.0%;"><b>Isla Clarión</b><br>Colima · 20.0 km²<br><i>Reserva de la Biosfera y Patrimonio Mundial Archipiélago de Revillagigedo</i><br><b>Especies:</b> Chivirín de Clarión; Aves marinas<br>Isla oceánica con aves endémicas.</div>`)[0];
+                popup_c008f6e87a5e2af1eb3b8892e986a54a.setContent(html_ab126bf6e304d4df1fc72d6a40712f3a);
+            
+        
+
+        circle_marker_e33e76e27d9161b166adb6aa1a9f8680.bindPopup(popup_c008f6e87a5e2af1eb3b8892e986a54a)
+        ;
+
+        
+    
+    
+            circle_marker_e33e76e27d9161b166adb6aa1a9f8680.bindTooltip(
+                `<div>
+                     Isla Clarión
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_65b58ef8c5f1546e95d8373f020e47d3 = L.circleMarker(
+                [19.31, -110.82],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f6f8b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.347219358530748, "stroke": true, "weight": 1}
+            ).addTo(feature_group_310b379dc14278ad1d203407c0127139);
+        
+    
+        var popup_2b28f33e71d288be7b16efcba2a05ee5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_18a8143e77841a3c5fd2a0795f4b3976 = $(`<div id="html_18a8143e77841a3c5fd2a0795f4b3976" style="width: 100.0%; height: 100.0%;"><b>Isla San Benedicto</b><br>Colima · 6.0 km²<br><i>Reserva de la Biosfera y Patrimonio Mundial Archipiélago de Revillagigedo</i><br><b>Especies:</b> Bobo café; Mantarraya gigante<br>Isla volcánica, famosa por los encuentros con mantarrayas.</div>`)[0];
+                popup_2b28f33e71d288be7b16efcba2a05ee5.setContent(html_18a8143e77841a3c5fd2a0795f4b3976);
+            
+        
+
+        circle_marker_65b58ef8c5f1546e95d8373f020e47d3.bindPopup(popup_2b28f33e71d288be7b16efcba2a05ee5)
+        ;
+
+        
+    
+    
+            circle_marker_65b58ef8c5f1546e95d8373f020e47d3.bindTooltip(
+                `<div>
+                     Isla San Benedicto
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32e8107b5a9e8fb262b26f8f25bd86dc = L.circleMarker(
+                [18.99, -112.07],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f6f8b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.055, "stroke": true, "weight": 1}
+            ).addTo(feature_group_310b379dc14278ad1d203407c0127139);
+        
+    
+        var popup_94ff17fdad34c367a1b2d76b6d681672 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7e6e3f5ffc5b16e8b7211762b351d5ec = $(`<div id="html_7e6e3f5ffc5b16e8b7211762b351d5ec" style="width: 100.0%; height: 100.0%;"><b>Roca Partida</b><br>Colima · 0.0 km²<br><i>Reserva de la Biosfera y Patrimonio Mundial Archipiélago de Revillagigedo</i><br><b>Especies:</b> Tiburón sedoso; Aves marinas<br>Roca de apenas unos metros que concentra peces pelágicos.</div>`)[0];
+                popup_94ff17fdad34c367a1b2d76b6d681672.setContent(html_7e6e3f5ffc5b16e8b7211762b351d5ec);
+            
+        
+
+        circle_marker_32e8107b5a9e8fb262b26f8f25bd86dc.bindPopup(popup_94ff17fdad34c367a1b2d76b6d681672)
+        ;
+
+        
+    
+    
+            circle_marker_32e8107b5a9e8fb262b26f8f25bd86dc.bindTooltip(
+                `<div>
+                     Roca Partida
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5219b7050ca873237dc1066259e2d1a3 = L.circleMarker(
+                [21.6, -106.55],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f6f8b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.622877018335764, "stroke": true, "weight": 1}
+            ).addTo(feature_group_310b379dc14278ad1d203407c0127139);
+        
+    
+        var popup_574428ef869fef28ea66ab6d3e4f17d7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0dc3e8a1b74b40f8fbf1f13ac1632be2 = $(`<div id="html_0dc3e8a1b74b40f8fbf1f13ac1632be2" style="width: 100.0%; height: 100.0%;"><b>Islas Marías (María Madre)</b><br>Nayarit · 145.0 km²<br><i>Reserva de la Biosfera Islas Marías</i><br><b>Especies:</b> Mapache de las Tres Marías; Amazona de las Tres Marías<br>Archipiélago con fauna y flora endémicas; hoy es área natural protegida.</div>`)[0];
+                popup_574428ef869fef28ea66ab6d3e4f17d7.setContent(html_0dc3e8a1b74b40f8fbf1f13ac1632be2);
+            
+        
+
+        circle_marker_5219b7050ca873237dc1066259e2d1a3.bindPopup(popup_574428ef869fef28ea66ab6d3e4f17d7)
+        ;
+
+        
+    
+    
+            circle_marker_5219b7050ca873237dc1066259e2d1a3.bindTooltip(
+                `<div>
+                     Islas Marías (María Madre)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_86232ef672f9a2b97ea46c61764077a0 = L.circleMarker(
+                [21.84, -105.88],
+                {"bubblingMouseEvents": true, "color": "#12343b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1f6f8b", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.55, "stroke": true, "weight": 1}
+            ).addTo(feature_group_310b379dc14278ad1d203407c0127139);
+        
+    
+        var popup_b6d3d41eb5f07650eafbc4580b51a468 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_55303bba6554dcb571796dc3416ad032 = $(`<div id="html_55303bba6554dcb571796dc3416ad032" style="width: 100.0%; height: 100.0%;"><b>Isla Isabel</b><br>Nayarit · 1.0 km²<br><i>Parque Nacional Isla Isabel</i><br><b>Especies:</b> Bobo de patas azules; Fragata magnífica<br>Importante colonia de anidación de aves marinas.</div>`)[0];
+                popup_b6d3d41eb5f07650eafbc4580b51a468.setContent(html_55303bba6554dcb571796dc3416ad032);
+            
+        
+
+        circle_marker_86232ef672f9a2b97ea46c61764077a0.bindPopup(popup_b6d3d41eb5f07650eafbc4580b51a468)
+        ;
+
+        
+    
+    
+            circle_marker_86232ef672f9a2b97ea46c61764077a0.bindTooltip(
+                `<div>
+                     Isla Isabel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_310b379dc14278ad1d203407c0127139.addTo(map_031d12557c9f8db80a92e4fc1a6f2212);
+        
+    
+            var layer_control_0faaf586c763e859faba5a328265b5ec_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_84f700fbbe99e7a864cefdd5895475e8,
+                    "Esri im\u00e1genes satelitales" : tile_layer_456680768ce40116604aef036a1bb41a,
+                    "OpenTopoMap (relieve)" : tile_layer_5c5f888d89b7e28ae3d1b0d4b1563b3c,
+                },
+                overlays :  {
+                    "Caribe" : feature_group_6f160262c99e56e5b74ece2e3fa192eb,
+                    "Golfo de California" : feature_group_7d355251be6ad49036a3482ffec52c6e,
+                    "Golfo de M\u00e9xico" : feature_group_14e292c877723a804d19c9b1c903a2b2,
+                    "Pac\u00edfico" : feature_group_310b379dc14278ad1d203407c0127139,
+                },
+            };
+            let layer_control_0faaf586c763e859faba5a328265b5ec = L.control.layers(
+                layer_control_0faaf586c763e859faba5a328265b5ec_layers.base_layers,
+                layer_control_0faaf586c763e859faba5a328265b5ec_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_031d12557c9f8db80a92e4fc1a6f2212);
+
+        
+</script>
+</html>
