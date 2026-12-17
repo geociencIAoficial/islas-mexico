@@ -1,0 +1,6 @@
+geopandas
+pyogrio
+folium
+plotly
+streamlit
+streamlit-folium
