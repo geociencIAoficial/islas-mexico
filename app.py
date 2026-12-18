@@ -18,7 +18,7 @@ BASE = Path(__file__).parent
 RUTA = BASE / "docs" / "data" / "islas.geojson"
 
 # Código que elegiste al registrarte en goatcounter.com (la parte antes de .goatcounter.com)
-GC = "TU-CODIGO"
+GC = "islas-de-mexico.goatcounter.com"
 RUTA_VISITAS = "/app-islas"
 
 
